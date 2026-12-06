@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-
 # Celsius to Fahrenheit - TensorFlow
 
 A simple machine learning project that learns to
@@ -35,4 +33,3 @@ python main.py
 DevUvall
 =======
 # celsius-fahrenheit-ml
->>>>>>> bd02e8c59fc954a3a0913067644057340a49be4d
