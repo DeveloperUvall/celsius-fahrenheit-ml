@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> 9675a662 (Translate codebase to English)
 # Celsius to Fahrenheit - TensorFlow
 
 A simple machine learning project that learns to
@@ -31,5 +35,4 @@ python main.py
 ## Author
 
 DevUvall
-=======
 # celsius-fahrenheit-ml

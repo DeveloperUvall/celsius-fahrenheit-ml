@@ -7,72 +7,72 @@ import os
 celsius = np.array([-40, -10, 0, 8, 15, 22, 38], dtype=float)
 fahrenheit = np.array([-40, 14, 32, 46, 59, 72, 100], dtype=float)
 
-capa = tf.keras.layers.Dense(units=1, input_shape=[1])
-modelo = tf.keras.Sequential([capa])
+layer = tf.keras.layers.Dense(units=1, input_shape=[1])
+model = tf.keras.Sequential([layer])
 
-modelo.compile(
+model.compile(
     optimizer=tf.keras.optimizers.Adam(0.1),
     loss='mean_squared_error'
 )
 
-def entrenar_modelo():
-    historial = modelo.fit(celsius, fahrenheit, epochs=1000, verbose=False)
-    
-    with open("historial.json", "w") as archivo:
-        archivo.write(str(historial.history["loss"]))
+def train_model():
+    history = model.fit(celsius, fahrenheit, epochs=1000, verbose=False)
 
-    modelo.save("modelo.keras")
+    with open("training_history.json", "w") as file:
+        file.write(str(history.history["loss"]))
 
-    print('modelo entrenado!')
+    model.save("model.keras")
 
-def ver_resultado():
+    print('Model trained!')
+
+def view_results():
     try:
-        with open("historial.json", "r") as archivo:
-            perdidas = json.load(archivo)
+        with open("training_history.json", "r") as file:
+            losses = json.load(file)
 
-        plt.xlabel("# Epoca")
-        plt.ylabel("Magnitud de perdida")
-        plt.plot(perdidas)
+        plt.xlabel("# Epoch")
+        plt.ylabel("Loss")
+        plt.plot(losses)
         plt.show()
 
-        print(capa.get_weights())
-        
+        print(layer.get_weights())
+
     except FileNotFoundError:
-        print("Primero debes entrenar el modelo.")
+        print("You must train the model first.")
 
 
-def probar_modelo(value):
-    if not os.path.exists("modelo.keras"):
-        print("Primero entrena el modelo.")
+def test_model(value):
+    if not os.path.exists("model.keras"):
+        print("You must train the model first.")
         return
 
-    modelo_entrenado = tf.keras.models.load_model("modelo.keras")
+    trained_model = tf.keras.models.load_model("model.keras")
 
-    resultado = modelo_entrenado.predict(
+    result = trained_model.predict(
         np.array([value], dtype=float),
         verbose=0
     )
 
-    print(f"{value}°C equivalen a {resultado[0][0]:.2f}°F")
+    print(f"{value}°C is equivalent to {result[0][0]:.2f}°F")
 
 if __name__ == "__main__":
-    print("Escoge una opcion:")
-    print("#1: Entrenar modelo.")
-    print("#2: Ver resultados.")
-    print("#3: Probar modelo.")
-          
+    print("Choose an option:")
+    print("#1: Train model.")
+    print("#2: View results.")
+    print("#3: Test model.")
+
     try:
-        option = int(input("Opcion: "))
-        
+        option = int(input("Option: "))
+
         if option == 1:
-            entrenar_modelo()
+            train_model()
         elif option == 2:
-            ver_resultado()
+            view_results()
         elif option == 3:
             value = int(input("Celsius: "))
-            probar_modelo(value)
+            test_model(value)
 
         else:
-            print("Opcion no valida")
+            print("Invalid option")
     except ValueError:
-        print("Debes introducir un numero valido.")
+        print("You must enter a valid number.")
